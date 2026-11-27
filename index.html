@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santos3D · Diseños 3D inspirados en la música y la cultura latina</title>
+<meta name="description" content="Santos3D: güiros, congas y accesorios impresos en 3D con los colores de las banderas latinoamericanas. Mira el catálogo y encuentra cada diseño en Cults3D o Amazon.">
+<link rel="canonical" href="https://3dsantos.com/">
+<meta name="theme-color" content="#0d0d11">
+
+<!-- Vista previa al compartir -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Santos3D">
+<meta property="og:url" content="https://3dsantos.com/">
+<meta property="og:title" content="Santos3D · Diseños 3D inspirados en la música y la cultura latina">
+<meta property="og:description" content="Güiros, congas y accesorios impresos en 3D con los colores de las banderas latinoamericanas.">
+<meta property="og:image" content="https://3dsantos.com/assets/img/og-santos3d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Santos3D junto a la conga portalatas de México">
+<meta property="og:locale" content="es_US">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Santos3D · Diseños 3D inspirados en la música y la cultura latina">
+<meta name="twitter:description" content="Güiros, congas y accesorios impresos en 3D con los colores de las banderas latinoamericanas.">
+<meta name="twitter:image" content="https://3dsantos.com/assets/img/og-santos3d.jpg">
+
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/conga-mexico-principal.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Santos3D",
+  "url": "https://3dsantos.com/",
+  "logo": "https://3dsantos.com/assets/img/logo-santos3d.png",
+  "sameAs": ["https://cults3d.com/en/users/Santos3d"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#catalogo" data-i18n="skip">Saltar al catálogo</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#inicio" aria-label="Santos3D, inicio">
+      <img src="assets/img/logo-santos3d.webp" width="44" height="44" alt="Logo de Santos3D">
+      <span>Santos3D</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#catalogo" data-i18n="nav.catalog">Catálogo</a>
+      <a href="#aprende" data-i18n="nav.learn">Aprende</a>
+      <a href="#sobre" data-i18n="nav.about">Sobre Santos3D</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="flagbar" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- 1. INICIO -->
+  <section id="inicio" class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Taller de diseño 3D</p>
+        <h1>Santos3D</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Diseños 3D inspirados en la música y la cultura latina</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#catalogo" data-i18n="hero.cta">Ver catálogo</a>
+        </div>
+      </div>
+      <figure class="hero__media" id="heroMedia">
+        <img src="assets/img/conga-mexico-principal.webp" width="1600" height="1600"
+             alt="Conga portalatas de México vista de frente, con el escudo nacional" fetchpriority="high">
+        <figcaption id="heroCaption">Conga portalatas de México</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. CATÁLOGO -->
+  <section id="catalogo" class="section">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow" data-i18n="catalog.eyebrow">Catálogo</p>
+        <h2 data-i18n="catalog.title">Diseños con ritmo latino</h2>
+        <p class="legend">
+          <span class="tag tag--digital" data-i18n="tag.digital">Archivo digital 3MF</span>
+          <span data-i18n="legend.digital">para imprimir en tu impresora</span>
+          <span class="sep">·</span>
+          <span class="tag tag--physical" data-i18n="tag.physical">Producto físico</span>
+          <span data-i18n="legend.physical">pieza ya impresa que recibes en casa</span>
+        </p>
+      </header>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- APRENDE -->
+  <section id="aprende" class="section section--learn">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow" data-i18n="learn.eyebrow">Aprende</p>
+        <h2 data-i18n="learn.title">Imprime en 3D desde cero</h2>
+        <p class="learn__intro" data-i18n="learn.intro">Una guía corta para pasar de no tener nada a sacar tu primera pieza de la impresora. Toca cada paso para abrirlo.</p>
+      </header>
+      <ol class="steps" id="learnSteps"></ol>
+      <div class="learn__extra" id="learnExtra"></div>
+    </div>
+  </section>
+
+  <!-- 3. SOBRE -->
+  <section id="sobre" class="section section--alt">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow" data-i18n="about.eyebrow">Sobre Santos3D</p>
+        <h2 data-i18n="about.title">Percusión, banderas y diseño 3D</h2>
+      </div>
+      <div class="about__text">
+        <p data-i18n="about.p1">Santos3D es una marca de diseños para impresión 3D inspirada en los instrumentos de percusión latinos —el güiro, la conga— y en los colores de las banderas de Latinoamérica y el Caribe.</p>
+        <p data-i18n="about.p2">Cada diseño toma la forma de un instrumento o un objeto cotidiano y lo viste con los colores de una bandera, para llevar esa identidad a la mesa, a la fiesta o a la repisa.</p>
+        <p data-i18n="about.p3">Algunos modelos están disponibles como archivo digital para imprimir tú mismo y otros como pieza física ya impresa. En cada ficha verás claramente cuál es cuál.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Contacto</p>
+        <h2 data-i18n="contact.title">Encuéntrame en</h2>
+      </header>
+      <div class="contact" id="contactLinks"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="flagbar" aria-hidden="true"></div>
+  <div class="wrap foot__in">
+    <img src="assets/img/logo-santos3d.webp" width="36" height="36" alt="" loading="lazy">
+    <p>© <span id="year">2026</span> Santos3D · 3dsantos.com</p>
+    <p class="made"><span aria-hidden="true">🗽</span> <span data-i18n="made">Hecho en Nueva York</span></p>
+  </div>
+</footer>
+
+<!-- Ficha de producto -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet__in">
+    <button class="sheet__close" type="button" id="sheetClose" aria-label="Cerrar">×</button>
+    <div class="gallery">
+      <div class="gallery__main" id="galMain"></div>
+      <div class="gallery__thumbs" id="galThumbs"></div>
+    </div>
+    <div class="sheet__info">
+      <div class="sheet__flag" id="sheetFlag"></div>
+      <h2 id="sheetTitle"></h2>
+      <p id="sheetDesc"></p>
+      <ul class="specs" id="sheetSpecs"></ul>
+      <div class="offers" id="sheetOffers"></div>
+    </div>
+  </div>
+</dialog>
+
+<noscript><p class="wrap">Activa JavaScript para ver el catálogo completo.</p></noscript>
+<script src="assets/js/products.js" defer></script>
+<script src="assets/js/guide.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
