@@ -26,7 +26,7 @@ window.SANTOS3D_SITE = {
     instagram: null,     // ej. "https://instagram.com/tu_usuario"
     tiktok: null,
     facebook: null,
-    phone: null,         // tu número con código de país, ej. "+1 718 555 0123". Crea también el botón de WhatsApp.
+    phone: "+1 347 743 4811", // tu número con código de país, ej. "+1 718 555 0123". Crea también el botón de WhatsApp.
     whatsapp: null,      // opcional: solo si tu WhatsApp es un número distinto, ej. "+57 300 000 0000"
     email: null          // ej. "hola@3dsantos.com"
   }

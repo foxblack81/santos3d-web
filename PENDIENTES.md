@@ -21,7 +21,7 @@ Todo se edita en **assets/js/products.js**. Si cambias `null` por un enlace, el 
 
 ## Canales de contacto
 Llenar en `SANTOS3D_SITE.contact`:
-- `phone`: tu número con código de país, por ejemplo `"+1 718 555 0123"`. Con ese dato aparecen los botones de WhatsApp y de Llamar.
+- `phone`: +1 347 743 4811 (listo: botones de WhatsApp y Llamar activos).
 - `whatsapp`: solo si tu WhatsApp es otro número.
 - Instagram, TikTok, Facebook, correo y tienda de Amazon.
 
