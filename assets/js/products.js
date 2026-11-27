@@ -59,6 +59,9 @@ window.SANTOS3D_PRODUCTS = [
       { es: "Trincho: 122,78 × 30,00 × 8,00 mm", en: "Scraper: 122.78 × 30.00 × 8.00 mm" }
     ],
     media: [
+      // Portada de la ficha de Cults3D
+      { type: "image", src: "https://fbi.cults3d.com/uploaders/51440567/illustration-file/b32603e8-b798-4e5a-a007-7c83df93b64c/guiroi.png", thumb: "https://images.cults3d.com/C0xQ0JmBZFSKoP62ijnqabUo6JE=/516x516/filters:no_upscale()/https://fbi.cults3d.com/uploaders/51440567/illustration-file/b32603e8-b798-4e5a-a007-7c83df93b64c/guiroi.png", cover: true,
+        alt: { es: "Portada en Cults3D del güiro de Puerto Rico con portalatas de 12 oz", en: "Cults3D cover of the Puerto Rico güiro with 12-oz can holder" } },
       { type: "video", src: "assets/video/guiro-puerto-rico-giro.mp4", poster: "assets/img/guiro-puerto-rico-giro-poster.jpg",
         alt: { es: "Video del güiro de Puerto Rico girando", en: "Puerto Rico güiro spinning video" } },
       { type: "image", src: "assets/img/guiro-puerto-rico-render.webp", thumb: "assets/img/guiro-puerto-rico-render-640.webp",
@@ -69,7 +72,7 @@ window.SANTOS3D_PRODUCTS = [
         alt: { es: "Güiro de Puerto Rico y trincho preparados en la placa de impresión", en: "Puerto Rico güiro and scraper laid out on the print plate" } }
     ],
     offers: {
-      digital: { format: "3MF", cults3d: null },   // ficha de Cults3D del archivo 3MF
+      digital: { format: "3MF", cults3d: "https://cults3d.com/en/3d-model/gadget/guiro-puertorriqueno-porta-lata-de-12-oz-santos3d" },
       physical: { amazon: null }                    // ficha de Amazon del producto impreso
     }
   },
@@ -78,21 +81,24 @@ window.SANTOS3D_PRODUCTS = [
   {
     id: "guiro-panama",
     visible: true,
-    types: [],                       // FALTA: ¿archivo digital, producto físico o ambos?
+    types: ["digital"],
     flag: "pa",
     name: { es: "Güiro de Panamá", en: "Panama Güiro" },
     summary: {
-      es: "Güiro con los colores de la bandera de Panamá.",
-      en: "Güiro in the colors of the Panamanian flag."
+      es: "Güiro 3 en 1 con los colores de Panamá, portalatas de 12 oz y 3 tapas.",
+      en: "3-in-1 güiro in Panama’s colors, 12-oz can holder and 3 caps."
     },
     description: {
-      es: "Güiro inspirado en la bandera de Panamá.",
-      en: "Güiro inspired by the flag of Panama."
+      es: "Güiro inspirado en la bandera de Panamá, 3 en 1 con 3 tapas, que también funciona como portalatas de 12 oz. Archivo preparado para Bambu P2S con AMS.",
+      en: "Güiro inspired by the flag of Panama, 3-in-1 with 3 caps, that also works as a 12-oz can holder. File prepared for the Bambu P2S with AMS."
     },
     specs: [],
-    media: [],   // FALTA: fotos y/o video del güiro de Panamá
+    media: [
+      { type: "image", src: "https://fbi.cults3d.com/uploaders/51440567/illustration-file/fe4736af-0250-4751-8808-4789b71800a5/panama.png", thumb: "https://images.cults3d.com/zVS_27UmBuzUhGSiFRje4YqUVo4=/516x516/filters:no_upscale()/https://fbi.cults3d.com/uploaders/51440567/illustration-file/fe4736af-0250-4751-8808-4789b71800a5/panama.png", cover: true,
+        alt: { es: "Portada en Cults3D del güiro de Panamá 3 en 1", en: "Cults3D cover of the 3-in-1 Panama güiro" } }
+    ],
     offers: {
-      digital: { format: "3MF", cults3d: null },
+      digital: { format: "3MF", cults3d: "https://cults3d.com/en/3d-model/tool/guiro-panama-portalatas-de-12-oz-bambu-p2s-ams-santos3d-dac3" },
       physical: { amazon: null }
     }
   },
@@ -101,7 +107,7 @@ window.SANTOS3D_PRODUCTS = [
   {
     id: "conga-puerto-rico",
     visible: true,
-    types: ["physical"],
+    types: ["digital"],
     flag: "pr",
     name: { es: "Conga portalatas de Puerto Rico", en: "Puerto Rico Conga Can Holder" },
     summary: {
@@ -113,9 +119,14 @@ window.SANTOS3D_PRODUCTS = [
       en: "Conga can holder in the colors of the Puerto Rican flag."
     },
     specs: [],
-    media: [],   // FALTA: fotos y/o video de la conga de Puerto Rico
+    media: [
+      { type: "image", src: "https://fbi.cults3d.com/uploaders/51440567/illustration-file/bbbbd3b9-26bb-434f-8b29-d81b5778f168/CONGAS.png", thumb: "https://images.cults3d.com/NX32PTjtOUCdHvcYmiO40rvXtAE=/516x516/filters:no_upscale()/https://fbi.cults3d.com/uploaders/51440567/illustration-file/bbbbd3b9-26bb-434f-8b29-d81b5778f168/CONGAS.png", cover: true,
+        alt: { es: "Portada en Cults3D de la conga portalatas de Puerto Rico", en: "Cults3D cover of the Puerto Rico conga can holder" } },
+      { type: "image", src: "https://fbi.cults3d.com/uploaders/51440567/illustration-file/2ad713ed-f0a6-449c-bd2a-c5fce33be6c6/Screenshot-2026-11-23-093320.png",
+        alt: { es: "Conga de Puerto Rico preparada en el laminador", en: "Puerto Rico conga prepared in the slicer" } }
+    ],
     offers: {
-      digital: null,               // solo producto físico
+      digital: { format: "3MF", cults3d: "https://cults3d.com/en/3d-model/home/conga-puerto-rico-porta-lata-3mf-para-produccion-por-lotes" },
       physical: { amazon: null }
     }
   },
@@ -124,7 +135,7 @@ window.SANTOS3D_PRODUCTS = [
   {
     id: "conga-mexico",
     visible: true,
-    types: ["physical"],
+    types: ["digital"],
     flag: "mx",
     name: { es: "Conga portalatas de México", en: "Mexico Conga Can Holder" },
     summary: {
@@ -137,6 +148,9 @@ window.SANTOS3D_PRODUCTS = [
     },
     specs: [],
     media: [
+      // Portada de la ficha de Cults3D
+      { type: "image", src: "assets/img/conga-mexico-portada-cults.webp", thumb: "assets/img/conga-mexico-portada-cults-640.webp", cover: true,
+        alt: { es: "Portada en Cults3D de la conga portalatas de México con el logo de Santos3D", en: "Cults3D cover of the Mexico conga can holder with the Santos3D logo" } },
       { type: "image", src: "assets/img/conga-mexico-principal.webp", thumb: "assets/img/conga-mexico-principal-640.webp",
         alt: { es: "Conga portalatas de México vista de frente, con el escudo nacional", en: "Mexico conga can holder, front view with the coat of arms" } },
       { type: "image", src: "assets/img/conga-mexico-tres-cuartos.webp", thumb: "assets/img/conga-mexico-tres-cuartos-640.webp",
@@ -147,7 +161,7 @@ window.SANTOS3D_PRODUCTS = [
         alt: { es: "Conga de México vista desde arriba, abertura para la lata", en: "Mexico conga seen from above, can opening" } }
     ],
     offers: {
-      digital: null,               // solo producto físico
+      digital: { format: "3MF", cults3d: "https://cults3d.com/en/3d-model/home/mexico-conga-drum-can-holder-mexican-flag-koozie-santos-3d" },
       physical: { amazon: null }   // FALTA: enlace de Amazon
     }
   }
