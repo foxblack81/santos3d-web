@@ -179,6 +179,19 @@
     });
   }
 
+  // Si Cults borró una foto, se salta; si no queda ninguna, la tarjeta no se muestra.
+  function dropPhoto(p, m) { p.media = p.media.filter(function (x) { return x !== m; }); }
+  function watchCover(img, p, m, card, count) {
+    img.addEventListener("error", function () {
+      dropPhoto(p, m);
+      var left = p.media.filter(function (x) { return x.type === "image"; });
+      if (!left.length) { card.remove(); return; }
+      m = left[0];
+      if (count) { count.textContent = left.length + " " + t("photos"); count.hidden = left.length < 2; }
+      img.alt = L(m.alt); img.src = m.thumb || m.src;
+    });
+  }
+
   function renderGrid() {
     var grid = document.getElementById("grid");
     renderTools();
@@ -195,7 +208,7 @@
       } else media = el("div", { class: "card__empty", text: t("card.nomedia") });
       var open = el("button", { class: "card__open", type: "button", "aria-label": t("card.more") + ": " + L(p.name) });
       open.addEventListener("click", function () { openSheet(p.id, true); });
-      grid.appendChild(el("article", { class: "card" }, [
+      var card = el("article", { class: "card" }, [
         open, media,
         el("div", { class: "card__body" }, [
           el("h3", { text: L(p.name) }),
@@ -204,7 +217,9 @@
             el("span", { class: "price", text: priceText(p) })
           ])
         ])
-      ]));
+      ]);
+      if (imgs.length) watchCover(media.querySelector("img"), p, imgs[0], card, media.querySelector(".count"));
+      grid.appendChild(card);
     });
   }
 
@@ -239,10 +254,11 @@
     thumbs.innerHTML = ""; main.innerHTML = "";
     if (p.media && p.media.length) {
       p.media.forEach(function (m, i) {
-        var img = el("img", { src: m.type === "video" ? (m.poster || "") : (m.thumb || m.src), alt: "", loading: "lazy" });
+        var img = el("img", { src: m.type === "video" ? (m.poster || "") : (m.thumb || m.src), alt: "" });
         var b = el("button", { type: "button", "aria-label": t("photo") + " " + (i + 1) + " " + t("of") + " " + p.media.length + ": " + L(m.alt) },
           [img, m.type === "video" ? el("span", { class: "vid", text: "video" }) : null]);
         b.addEventListener("click", function () { showMedia(p, i); });
+        if (m.type === "image") img.addEventListener("error", function () { dropPhoto(p, m); if (current === p && sheet.open) openSheet(p.id, false); });
         thumbs.appendChild(b);
       });
       showMedia(p, 0);
