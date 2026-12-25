@@ -5,6 +5,8 @@ GitHub lee tu cuenta de Cults cada 30 minutos (`.github/workflows/sync-cults.yml
 - Falta una sola vez: crear los secretos `CULTS_USER` y `CULTS_API_KEY` en GitHub → Settings → Secrets and variables → Actions.
 - Para no esperar: GitHub → Actions → Sincronizar catálogo con Cults3D → Run workflow.
 
+Al cambiar CSS o JS, sube el número `?v=` en index.html.
+
 Lo demás se edita en **assets/js/products.js**. Si cambias `null` por un enlace, el botón aparece solo.
 
 ## Enlaces de compra
