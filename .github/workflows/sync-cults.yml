@@ -1,0 +1,38 @@
+name: Sincronizar catálogo con Cults3D
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-cults
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer diseños de Cults3D
+        env:
+          CULTS_USER: ${{ secrets.CULTS_USER }}
+          CULTS_API_KEY: ${{ secrets.CULTS_API_KEY }}
+        run: python3 scripts/sync_cults.py
+      - name: Guardar si hubo cambios
+        run: |
+          git add data/catalog.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Catálogo actualizado desde Cults3D"
+          git pull --rebase
+          git push
+      - name: Mantener activa la programación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-cults.yml/enable" || true

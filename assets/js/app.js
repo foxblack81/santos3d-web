@@ -2,51 +2,53 @@
 (function () {
   "use strict";
   var SITE = window.SANTOS3D_SITE || {};
-  var PRODUCTS = (window.SANTOS3D_PRODUCTS || []).filter(function (p) { return p.visible !== false; });
+  var MANUAL = (window.SANTOS3D_PRODUCTS || []).filter(function (p) { return p.visible !== false; });
+  var PRODUCTS = MANUAL;
 
-  var FLAGS = {
-    co: "linear-gradient(90deg,#fcd116 0 50%,#003893 50% 75%,#ce1126 75%)",
-    pr: "linear-gradient(90deg,#ed0000 0 40%,#fff 40% 50%,#0050f0 50%)",
-    mx: "linear-gradient(90deg,#006847 0 33.3%,#fff 33.3% 66.6%,#ce1126 66.6%)",
-    pa: "linear-gradient(90deg,#005293 0 33.3%,#fff 33.3% 66.6%,#d21034 66.6%)"
-  };
+  // Países que se reconocen por el nombre del diseño (para los filtros)
+  var COUNTRIES = [
+    ["pr", /puerto\s*ri[cq]|puertorri|boricua/i, "Puerto Rico", "Puerto Rico"],
+    ["co", /colombia/i, "Colombia", "Colombia"],
+    ["mx", /m[eé]xic/i, "México", "Mexico"],
+    ["pa", /panam/i, "Panamá", "Panama"],
+    ["cu", /\bcuba/i, "Cuba", "Cuba"],
+    ["us", /\busa\b|estados unidos|united states/i, "Estados Unidos", "United States"]
+  ];
 
   var T = {
     es: {
-      "skip": "Saltar al catálogo", "nav.catalog": "Catálogo", "nav.about": "Sobre Santos3D", "nav.learn": "Aprende", "learn.eyebrow": "Aprende", "learn.title": "Imprime en 3D desde cero", "learn.intro": "Una guía corta para pasar de no tener nada a sacar tu primera pieza de la impresora. Toca cada paso para abrirlo.", "nav.contact": "Contacto",
-      "hero.eyebrow": "Taller de diseño 3D", "hero.lead": "Diseños 3D inspirados en la música y la cultura latina", "hero.cta": "Ver catálogo",
-      "catalog.eyebrow": "Catálogo", "catalog.title": "Diseños con ritmo latino",
-      "tag.digital": "Archivo digital 3MF", "tag.physical": "Producto físico", "tag.soon": "Próximamente",
-      "legend.digital": "para imprimir en tu impresora", "legend.physical": "pieza ya impresa que recibes en casa",
-      "card.more": "Ver ficha", "card.video": "▶ Video", "card.nomedia": "Fotos pendientes",
-      "offer.digital.text": "Descarga el archivo y lo imprimes tú.", "offer.physical.text": "Pieza ya impresa, lista para usar.",
+      "skip": "Saltar al catálogo", "nav.catalog": "Catálogo", "nav.about": "Sobre mí", "nav.learn": "Aprende", "learn.title": "Imprime en 3D desde cero", "learn.intro": "Una guía corta para pasar de no tener nada a sacar tu primera pieza de la impresora. Toca cada paso para abrirlo.", "nav.contact": "Contacto",
+      "hero.lead": "Diseños 3D inspirados en la música y la cultura latina", "hero.cta": "Ver catálogo", "hero.wa": "Escríbeme por WhatsApp", "hero.drum": "Toca la conga",
+      "catalog.intro": "Archivos listos para imprimir en tu impresora. Cada diseño se descarga en Cults3D.",
+      "filter.label": "Filtrar por país", "filter.all": "Todos", "free": "Gratis", "new": "Nuevo", "photos": "fotos", "morecults": "Descripción completa en Cults3D.",
+      "catalog.title": "Diseños con ritmo latino",
+      "card.more": "Ver diseño", "card.nomedia": "Fotos pendientes",
       "btn.cults": "Descargar en Cults3D", "btn.amazon": "Ver en Amazon",
       "soon": "Todavía no hay enlace de compra para este diseño. Mientras tanto, mira mis modelos publicados en Cults3D.",
-      "about.eyebrow": "Sobre Santos3D", "about.title": "Percusión, banderas y diseño 3D",
+      "about.title": "Percusión, banderas y diseño 3D",
       "about.p1": "Santos3D es una marca de diseños para impresión 3D inspirada en los instrumentos de percusión latinos —el güiro, la conga— y en los colores de las banderas de Latinoamérica y el Caribe.",
       "about.p2": "Cada diseño toma la forma de un instrumento o un objeto cotidiano y lo viste con los colores de una bandera, para llevar esa identidad a la mesa, a la fiesta o a la repisa.",
       "about.p3": "Algunos modelos están disponibles como archivo digital para imprimir tú mismo y otros como pieza física ya impresa. En cada ficha verás claramente cuál es cuál.",
-      "contact.eyebrow": "Contacto", "contact.title": "Encuéntrame en",
+      "contact.title": "Encuéntrame en",
       "c.cults3d": "Perfil en Cults3D", "c.amazonStore": "Tienda en Amazon", "c.instagram": "Instagram", "c.tiktok": "TikTok",
       "c.facebook": "Facebook", "c.whatsapp": "WhatsApp", "c.phone": "Llamar", "c.email": "Correo", "made": "Hecho en Nueva York",
       "close": "Cerrar", "photo": "Foto", "of": "de",
       "title": "Santos3D · Diseños 3D inspirados en la música y la cultura latina"
     },
     en: {
-      "skip": "Skip to catalog", "nav.catalog": "Catalog", "nav.about": "About Santos3D", "nav.learn": "Learn", "learn.eyebrow": "Learn", "learn.title": "3D printing from scratch", "learn.intro": "A short guide to go from nothing to your first part off the printer. Tap each step to open it.", "nav.contact": "Contact",
-      "hero.eyebrow": "3D design workshop", "hero.lead": "3D designs inspired by Latin music and culture", "hero.cta": "View catalog",
-      "catalog.eyebrow": "Catalog", "catalog.title": "Designs with Latin rhythm",
-      "tag.digital": "Digital 3MF file", "tag.physical": "Physical product", "tag.soon": "Coming soon",
-      "legend.digital": "to print on your own printer", "legend.physical": "ready-made piece shipped to you",
-      "card.more": "View details", "card.video": "▶ Video", "card.nomedia": "Photos pending",
-      "offer.digital.text": "Download the file and print it yourself.", "offer.physical.text": "Already printed, ready to use.",
+      "skip": "Skip to catalog", "nav.catalog": "Catalog", "nav.about": "About me", "nav.learn": "Learn", "learn.title": "3D printing from scratch", "learn.intro": "A short guide to go from nothing to your first part off the printer. Tap each step to open it.", "nav.contact": "Contact",
+      "hero.lead": "3D designs inspired by Latin music and culture", "hero.cta": "View catalog", "hero.wa": "Message me on WhatsApp", "hero.drum": "Play the conga",
+      "catalog.intro": "Files ready for your printer. Every design downloads from Cults3D.",
+      "filter.label": "Filter by country", "filter.all": "All", "free": "Free", "new": "New", "photos": "photos", "morecults": "Full description on Cults3D.",
+      "catalog.title": "Designs with Latin rhythm",
+      "card.more": "View design", "card.nomedia": "Photos pending",
       "btn.cults": "Download on Cults3D", "btn.amazon": "View on Amazon",
       "soon": "There is no purchase link for this design yet. Meanwhile, see my published models on Cults3D.",
-      "about.eyebrow": "About Santos3D", "about.title": "Percussion, flags and 3D design",
+      "about.title": "Percussion, flags and 3D design",
       "about.p1": "Santos3D is a brand of 3D printing designs inspired by Latin percussion instruments —the güiro, the conga— and by the colors of the flags of Latin America and the Caribbean.",
       "about.p2": "Each design takes the shape of an instrument or an everyday object and dresses it in a flag’s colors, bringing that identity to the table, the party or the shelf.",
       "about.p3": "Some models are available as a digital file you print yourself, others as a ready-made physical piece. Each product page shows clearly which is which.",
-      "contact.eyebrow": "Contact", "contact.title": "Find me on",
+      "contact.title": "Find me on",
       "c.cults3d": "Cults3D profile", "c.amazonStore": "Amazon store", "c.instagram": "Instagram", "c.tiktok": "TikTok",
       "c.facebook": "Facebook", "c.whatsapp": "WhatsApp", "c.phone": "Call", "c.email": "Email", "made": "Made in New York",
       "close": "Close", "photo": "Photo", "of": "of",
@@ -74,63 +76,135 @@
     if (tag === "video") { n.muted = true; n.defaultMuted = true; n.playsInline = true; }
     return n;
   }
-  function offerTypes(p) {
-    if (p.types && p.types.length) return p.types;
-    var o = p.offers || {}, r = [];
-    if (o.digital && o.digital.cults3d) r.push("digital");
-    if (o.physical && o.physical.amazon) r.push("physical");
-    return r;
+  function reduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+  /* ---------- Conga de la portada: se toca y suena ---------- */
+  var audio = null, beat = 0;
+  function playConga() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audio) audio = new AC();
+    if (audio.state === "suspended") audio.resume();
+    var t0 = audio.currentTime, f = [196, 196, 262, 165][beat % 4];
+    [[f, 0.5, 0.38], [f * 1.59, 0.16, 0.16]].forEach(function (v) {
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.setValueAtTime(v[0] * 1.35, t0);
+      o.frequency.exponentialRampToValueAtTime(v[0], t0 + 0.045);
+      g.gain.setValueAtTime(v[1], t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + v[2]);
+      o.connect(g); g.connect(audio.destination); o.start(t0); o.stop(t0 + v[2]);
+    });
+  }
+  document.getElementById("drumHit").addEventListener("click", function () {
+    var b = this;
+    try { playConga(); } catch (e) { /* sin sonido */ }
+    if (!reduced()) {
+      b.classList.remove("is-hit"); void b.offsetWidth; b.classList.add("is-hit");
+      var w = el("span", { class: "wave", style: "--c:" + ["#ff2fd0", "#00e8ff", "#fff000", "#b4ff00"][beat % 4] });
+      b.parentNode.insertBefore(w, b);
+      setTimeout(function () { w.remove(); }, 900);
+    }
+    beat++;
+  });
+
+  /* ---------- Sincronización con Cults3D ---------- */
+  function tail(u) { return String(u || "").split(/[?#]/)[0].replace(/\/+$/, "").split("/").pop().toLowerCase(); }
+  function cultsUrl(p) { return p.offers && p.offers.digital && p.offers.digital.cults3d; }
+  function safe(u) { return /^https:\/\//.test(u || "") ? u : null; }
+
+  function mergeCults(items) {
+    var manual = MANUAL, used = [];
+    var merged = items.filter(function (c) { return safe(c.url); }).map(function (c) {
+      var base = manual.filter(function (p) {
+        return cultsUrl(p) && (tail(cultsUrl(p)) === tail(c.url) || tail(cultsUrl(p)) === c.slug);
+      })[0];
+      var media = (c.images || []).filter(safe).map(function (u, i) {
+        return { type: "image", src: u, thumb: i === 0 && safe(c.cover) ? c.cover : u, alt: c.name };
+      });
+      if (base) {
+        used.push(base);
+        // Las fotos vienen de Cults; el video y las fotos propias del sitio van al final.
+        media = media.concat((base.media || []).filter(function (m) { return !/cults3d\.com|portada-cults/.test(m.src); }));
+      }
+      return {
+        id: base ? base.id : "c-" + tail(c.url), name: base ? base.name : c.name,
+        description: base ? base.description : c.description, specs: base ? base.specs : [],
+        search: (c.name.en || "") + " " + (c.name.es || ""), price: c.price, publishedAt: c.publishedAt, media: media,
+        offers: { digital: { cults3d: c.url }, physical: (base && base.offers.physical) || {} }
+      };
+    });
+    // Lo que ya no está en Cults desaparece; lo que nunca estuvo allí se conserva.
+    manual.forEach(function (p) { if (used.indexOf(p) < 0 && !cultsUrl(p)) merged.push(p); });
+    return merged;
   }
 
-  /* ---------- Inicio ---------- */
-  function renderHero() {
-    var p = PRODUCTS.filter(function (x) { return x.id === SITE.heroProductId; })[0];
-    if (!p || !p.media || !p.media.length) return;
-    var m = p.media[0], fig = document.getElementById("heroMedia");
-    fig.innerHTML = "";
-    if (m.type === "video") {
-      fig.appendChild(el("video", { src: m.src, poster: m.poster || "", autoplay: "", muted: "", loop: "", playsinline: "", "aria-label": L(m.alt) }));
-    } else {
-      fig.appendChild(el("img", { src: m.src, alt: L(m.alt), width: "1600", height: "1600", fetchpriority: "high" }));
-    }
-    fig.appendChild(el("figcaption", { text: L(p.name) }));
+  function loadCatalog(feeds) {
+    if (!feeds.length || !window.fetch) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    fetch(feeds[0], ctl ? { signal: ctl.signal } : {}).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      clearTimeout(timer);
+      if (!d.items || !d.items.length) throw new Error("vacío");
+      PRODUCTS = mergeCults(d.items);
+      renderGrid();
+      if (!sheet.open) routeFromHash();
+    }).catch(function () { clearTimeout(timer); loadCatalog(feeds.slice(1)); });
   }
 
   /* ---------- Catálogo ---------- */
+  var filter = "all";
+  function country(p) {
+    var s = (p.search || "") + " " + (p.name.es || "") + " " + (p.name.en || "");
+    return COUNTRIES.filter(function (c) { return c[1].test(s); }).map(function (c) { return c[0]; });
+  }
+  function priceText(p) {
+    if (typeof p.price !== "number") return "";
+    return p.price === 0 ? t("free") : "$" + (p.price % 1 ? p.price.toFixed(2) : p.price);
+  }
+  function isNew(p) { return p.publishedAt && Date.now() - new Date(p.publishedAt).getTime() < 21 * 864e5; }
+
+  function renderTools() {
+    var box = document.getElementById("tools"), have = COUNTRIES.filter(function (c) {
+      return PRODUCTS.some(function (p) { return country(p).indexOf(c[0]) > -1; });
+    });
+    box.innerHTML = ""; box.hidden = have.length < 2;
+    if (!have.some(function (c) { return c[0] === filter; })) filter = "all";
+    [["all", null, t("filter.all"), t("filter.all")]].concat(have).forEach(function (c) {
+      var b = el("button", { type: "button", "aria-pressed": String(filter === c[0]), "data-f": c[0], text: lang === "en" ? c[3] : c[2] });
+      b.addEventListener("click", function () { filter = c[0]; renderGrid(); box.querySelector('[data-f="' + filter + '"]').focus(); });
+      box.appendChild(b);
+    });
+  }
+
   function renderGrid() {
     var grid = document.getElementById("grid");
+    renderTools();
     grid.innerHTML = "";
-    PRODUCTS.forEach(function (p) {
-      var media;
-      var first = (p.media || [])[0];
-      if (first) {
-        var imgSrc = first.type === "video" ? (first.poster || "") : (first.thumb || first.src);
-        var firstImg = (p.media || []).filter(function (m) { return m.type === "image"; })[0];
-        if (first.type === "video" && firstImg) imgSrc = firstImg.thumb || firstImg.src;
+    PRODUCTS.filter(function (p) { return filter === "all" || country(p).indexOf(filter) > -1; }).forEach(function (p) {
+      var imgs = (p.media || []).filter(function (m) { return m.type === "image"; }), media;
+      var video = (p.media || []).some(function (m) { return m.type === "video"; });
+      if (imgs.length) {
         media = el("div", { class: "card__media" }, [
-          el("img", { src: imgSrc, alt: L((first.type === "video" && firstImg) ? firstImg.alt : first.alt), loading: "lazy", width: "640", height: "640" }),
-          (p.media.some(function (m) { return m.type === "video"; })) ? el("span", { class: "play", text: t("card.video") }) : null
+          el("img", { src: imgs[0].thumb || imgs[0].src, alt: L(imgs[0].alt), loading: "lazy", width: "516", height: "516" }),
+          isNew(p) ? el("span", { class: "badge", text: t("new") }) : null,
+          imgs.length > 1 ? el("span", { class: "count", text: imgs.length + " " + t("photos") + (video ? " + video" : "") }) : null
         ]);
-      } else {
-        media = el("div", { class: "card__empty", text: t("card.nomedia") });
-      }
-      var types = offerTypes(p), tags = el("div", { class: "card__tags" });
-      types.forEach(function (ty) { tags.appendChild(el("span", { class: "tag tag--" + ty, text: t("tag." + ty) })); });
-
-      var card = el("article", { class: "card", style: "--flag:" + (FLAGS[p.flag] || FLAGS.co) }, [
-        el("button", { class: "card__open", type: "button", "aria-label": t("card.more") + ": " + L(p.name), "data-id": p.id }),
-        media,
+      } else media = el("div", { class: "card__empty", text: t("card.nomedia") });
+      var open = el("button", { class: "card__open", type: "button", "aria-label": t("card.more") + ": " + L(p.name) });
+      open.addEventListener("click", function () { openSheet(p.id, true); });
+      grid.appendChild(el("article", { class: "card" }, [
+        open, media,
         el("div", { class: "card__body" }, [
-          tags,
           el("h3", { text: L(p.name) }),
-          el("p", { text: L(p.summary) }),
-          el("span", { class: "btn card__btn", text: t("card.more") + " →", "aria-hidden": "true" })
+          el("div", { class: "card__foot" }, [
+            el("span", { class: "card__more", text: t("card.more"), "aria-hidden": "true" }),
+            el("span", { class: "price", text: priceText(p) })
+          ])
         ])
-      ]);
-      grid.appendChild(card);
-    });
-    grid.querySelectorAll(".card__open").forEach(function (b) {
-      b.addEventListener("click", function () { openSheet(b.getAttribute("data-id"), true); });
+      ]));
     });
   }
 
@@ -152,9 +226,10 @@
     var p = PRODUCTS.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
     current = p;
-    sheet.querySelector(".sheet__in").style.setProperty("--flag", FLAGS[p.flag] || FLAGS.co);
     document.getElementById("sheetTitle").textContent = L(p.name);
-    document.getElementById("sheetDesc").textContent = L(p.description);
+    var desc = L(p.description), price = document.getElementById("sheetPrice");
+    document.getElementById("sheetDesc").textContent = desc.length > 700 ? desc.slice(0, 700).replace(/\s+\S*$/, "") + "…\n\n" + t("morecults") : desc;
+    price.textContent = priceText(p); price.hidden = !priceText(p);
     document.getElementById("sheetClose").setAttribute("aria-label", t("close"));
 
     var specs = document.getElementById("sheetSpecs"); specs.innerHTML = "";
@@ -166,7 +241,7 @@
       p.media.forEach(function (m, i) {
         var img = el("img", { src: m.type === "video" ? (m.poster || "") : (m.thumb || m.src), alt: "", loading: "lazy" });
         var b = el("button", { type: "button", "aria-label": t("photo") + " " + (i + 1) + " " + t("of") + " " + p.media.length + ": " + L(m.alt) },
-          [img, m.type === "video" ? el("span", { class: "vid", text: "▶" }) : null]);
+          [img, m.type === "video" ? el("span", { class: "vid", text: "video" }) : null]);
         b.addEventListener("click", function () { showMedia(p, i); });
         thumbs.appendChild(b);
       });
@@ -179,22 +254,10 @@
 
     var offers = document.getElementById("sheetOffers"); offers.innerHTML = "";
     var o = p.offers || {};
-    if (o.digital && o.digital.cults3d) {
-      offers.appendChild(el("div", { class: "offer" }, [
-        el("span", { class: "tag tag--digital", text: t("tag.digital") }),
-        el("p", { text: t("offer.digital.text") }),
-        el("a", { class: "btn btn--cults", href: o.digital.cults3d, target: "_blank", rel: "noopener", text: t("btn.cults") })
-      ]));
-    }
-    if (o.physical && o.physical.amazon) {
-      offers.appendChild(el("div", { class: "offer" }, [
-        el("span", { class: "tag tag--physical", text: t("tag.physical") }),
-        el("p", { text: t("offer.physical.text") }),
-        el("a", { class: "btn btn--amazon", href: o.physical.amazon, target: "_blank", rel: "noopener", text: t("btn.amazon") })
-      ]));
-    }
+    if (o.digital && o.digital.cults3d) offers.appendChild(el("a", { class: "btn btn--cults", href: o.digital.cults3d, target: "_blank", rel: "noopener", text: t("btn.cults") }));
+    if (o.physical && o.physical.amazon) offers.appendChild(el("a", { class: "btn btn--amazon", href: o.physical.amazon, target: "_blank", rel: "noopener", text: t("btn.amazon") }));
     if (!offers.children.length) {
-      var soon = el("div", { class: "soon", text: t("soon") });
+      var soon = el("p", { text: t("soon") });
       offers.appendChild(soon);
       if (SITE.contact && SITE.contact.cults3d) {
         offers.appendChild(el("a", { class: "btn", href: SITE.contact.cults3d, target: "_blank", rel: "noopener", text: t("c.cults3d") }));
@@ -281,9 +344,10 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-label]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-i18n-label"))); });
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
     document.title = current ? L(current.name) + " · Santos3D" : t("title");
-    renderHero(); renderGrid(); renderGuide(); renderContact();
+    renderGrid(); renderGuide(); renderContact();
     if (current) openSheet(current.id, false);
   }
   document.querySelectorAll(".lang button").forEach(function (b) {
@@ -297,4 +361,5 @@
   document.getElementById("year").textContent = new Date().getFullYear();
   applyLang();
   routeFromHash();
+  loadCatalog(SITE.catalogFeeds || []);
 })();

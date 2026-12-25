@@ -1,6 +1,11 @@
 # Santos3D · 3dsantos.com · Lo que falta
 
-Todo se edita en **assets/js/products.js**. Si cambias `null` por un enlace, el botón aparece solo.
+## Catálogo sincronizado con Cults3D
+GitHub lee tu cuenta de Cults cada 30 minutos (`.github/workflows/sync-cults.yml`) y guarda fotos, nombres, precios y enlaces en `data/catalog.json`. El sitio lo carga solo; no hay que volver a publicarlo.
+- Falta una sola vez: crear los secretos `CULTS_USER` y `CULTS_API_KEY` en GitHub → Settings → Secrets and variables → Actions.
+- Para no esperar: GitHub → Actions → Sincronizar catálogo con Cults3D → Run workflow.
+
+Lo demás se edita en **assets/js/products.js**. Si cambias `null` por un enlace, el botón aparece solo.
 
 ## Enlaces de compra
 | Producto | Qué falta | Dónde se pone |

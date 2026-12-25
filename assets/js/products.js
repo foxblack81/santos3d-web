@@ -1,7 +1,9 @@
 /* =====================================================================
    SANTOS3D — DATOS DEL SITIO (el único archivo que necesitas editar)
    ---------------------------------------------------------------------
-   • Para AÑADIR un modelo: copia un bloque { ... } de PRODUCTS, pégalo
+   • Los diseños de Cults3D llegan SOLOS (fotos, nombre, precio y enlace).
+     Los bloques de abajo solo agregan extras: video, medidas y textos.
+   • Para AÑADIR un modelo que NO está en Cults3D: copia un bloque { ... } de PRODUCTS, pégalo
      al final de la lista y cambia sus datos.
    • Para PONER UN ENLACE: escribe la dirección completa entre comillas.
      Ejemplo:  cults3d: "https://cults3d.com/en/3d-model/...",
@@ -16,8 +18,12 @@
 window.SANTOS3D_SITE = {
   domain: "https://3dsantos.com",
 
-  // Producto que aparece grande en Inicio (usa el "id" de un producto).
-  heroProductId: "conga-mexico",
+  // Catálogo sincronizado con Cults3D (lo escribe GitHub Actions cada 30 min).
+  // Se prueba en orden: primero el más reciente, luego la copia del sitio.
+  catalogFeeds: [
+    "https://raw.githubusercontent.com/foxblack81/santos3d-web/main/data/catalog.json",
+    "data/catalog.json"
+  ],
 
   // Contacto y redes. Los que estén en null quedan ocultos.
   contact: {
